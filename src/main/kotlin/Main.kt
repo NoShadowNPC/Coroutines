@@ -3,6 +3,25 @@ package org.example
 import kotlin.system.*
 import kotlinx.coroutines.*
 
+
+import kotlinx.coroutines.*
+
+fun main() {
+    runBlocking {
+        launch {
+            withContext(Dispatchers.Default) {
+                delay(1000)
+                println("10 results found.")
+            }
+        }
+        println("Loading...")
+    }
+}
+
+
+
+
+/*
 fun main() {
     val time = measureTimeMillis {
         runBlocking {
@@ -34,7 +53,7 @@ suspend fun getWeatherReport() = coroutineScope {
     "${forecast.await()}"
 }
 
-/* Try Catch in async()
+ Try Catch in async()
 suspend fun getWeatherReport() = coroutineScope{
     val forecast:Deferred<String> = async {
         getForecast()
